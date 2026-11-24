@@ -38,13 +38,14 @@
 
             document.getElementById("itemList").innerHTML = renderList
         }
+
         function deleteArray(index) {
             var item = list.splice(index, 1);
             var str = "";
             str += "삭제된요소" + item + "<br>";
             str += "남은배열" + list + "<br>"
             str += "남은요소개수" + list.length;
-            document.getElementById("result").innerHTML=str;
+            document.getElementById("result").innerHTML = str;
             rander();
         }
     </script>

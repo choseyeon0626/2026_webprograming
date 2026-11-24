@@ -1,0 +1,85 @@
+<html>
+
+<head>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 760px;
+            margin: 30px auto;
+            line-height: 1.7
+        }
+
+        section {
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            padding: 18px;
+            margin: 20px 0
+        }
+
+        button {
+            padding: 8px 15px;
+            margin: 4px;
+            cursor: pointer
+        }
+
+        svg {
+            background: #fafafa;
+            border-radius: 8px
+        }
+    </style>
+</head>
+
+<body>
+    <h1>SVG와 자바스크립트 실습</h1>
+    <p>각 함수 안의 TODO 부분을 직접 완성하세요.</p>
+    <section>
+        <h2>1. 커피잔 색상 변경</h2>
+        <svg width="180" height="140" viewBox="0 0 180 140">
+            <rect id="cup" x="35" y="25" width="95" height="90" rx="10" fill="brown" />
+            <path d="M130 45 Q165 45 160 75 Q157 100 130 95" fill="none" stroke="brown" stroke-width="9" />
+        </svg>
+        <p>
+            <button onclick="changeColor()">파란색으로</button>
+        </p>
+    </section>
+    <section>
+        <h2>2. 로고 원 크기 변경</h2>
+        <svg width="150" height="150">
+            <circle id="logo" cx="75" cy="75" r="30" fill="green" />
+        </svg>
+        <p>
+            <button onclick="bigLogo()">크게</button>
+        </p>
+    </section>
+    <section>
+        <h2>3. 영업 상태 변경</h2>
+        <p id="status">영업 준비 중</p>
+        <button onclick="openCafe()">영업 시작</button>
+    </section>
+    <section>
+        <h2>4. 시계바늘 회전</h2>
+        <svg width="150" height="150" viewBox="0 0 150 150">
+            <circle cx="75" cy="75" r="60" fill="white" stroke="#444" stroke-width="4" />
+            <line id="hand" x1="75" y1="75" x2="75" y2="30" stroke="red" stroke- width="4" />
+        </svg>
+        <p>
+            <button onclick="turnHand()">90도 회전</button>
+        </p>
+    </section>
+    <script>
+        function changeColor() {// TODO: id가 cup인 도형의 fill을 blue로 변경
+        document.getElementById("cup").setAttribute("fill","blue");
+        }
+        function bigLogo() {// TODO: id가 logo인 원의 r을 50으로 변경
+            document.getElementById("logo").setAttribute("r","50");
+        }
+        function openCafe() {// TODO: id가 status인 문장을 '영업 중'으로 변경
+        document.getElementById("status").textContent = "영업중";
+        }
+        function turnHand() {// TODO: id가 hand인 선의 transform을 'rotate(90 75 75)'로 변경
+        document.getElementById("hand").setAttribute("transform","rotate(90 75 75)");
+        }
+    </script>
+</body>
+
+</html>

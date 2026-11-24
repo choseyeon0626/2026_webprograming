@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+    </style>
+    <title>Document</title>
+</head>
+
+<body>
+    <img id="radio" src="radio.png" draggable="true" width="100px" height="100px" object-fit: contain; display: block;>
+    <img id="tv" src="tv.png" draggable="true" width="100px" height="100px" object-fit: contain; display: block;>
+    <img id="cdp" src="cdp.png" draggable="true" width="100px" height="100px" object-fit: contain; display: block;>
+    <h2>드래그 앤 드롭</h2>
+    <div id="box" style="width: 600px; height: 200px; border: 1px solid #ccc; margin-top: 20px;"></div>
+
+    <script>
+
+        document.getElementById('radio').ondragstart = function (e) {
+            e.dataTransfer.setData('text', 'radio');
+        };
+        document.getElementById('tv').ondragstart = function (e) {
+            e.dataTransfer.setData('text', 'tv');
+        };
+        document.getElementById('cdp').ondragstart = function (e) {
+            e.dataTransfer.setData('text', 'cdp');
+        };
+
+        document.getElementById('box').ondragover = function (e) {
+            e.preventDefault();
+        };
+        document.getElementById('box').ondrop = function (e) {
+            e.preventDefault();
+            let data = e.dataTransfer.getData("text");
+            const draggedElement = document.getElementById(data);
+            document.getElementById('box').appendChild(draggedElement);
+        };
+
+    </script>
+</body>
+
+</html>

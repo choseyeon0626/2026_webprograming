@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            display: flex;
+        }
+
+        #container {
+            display: flex;
+            border: solid;
+            width: 300px;
+            height: 300px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .box {
+            background-color: rgb(250, 246, 246);
+            border: 2px rgb(230, 227, 96) solid;
+            width: 120px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .item {
+            font-size: 80px;
+            font-family: Arial, Helvetica, sans-serif;
+            width: 100px;
+            height: 100px;
+            background-color: #42188f;
+            color: #FFF;
+            text-align: center;
+        }
+
+        .move {
+            background-color: rgb(230, 138, 102);
+        }
+    </style>
+</head>
+
+<body onload="init()">
+    <div id="container">
+        <div id="box1" class="box">
+            <div id="item1" draggable="true" class="item">2</div>
+        </div>
+        <div id="box2" class="box">
+            <div id="item2" draggable="true" class="item">3</div>
+        </div>
+        <div id="box3" class="box">
+            <div id="item3" draggable="true" class="item">1</div>
+        </div>
+        <div id="box4" class="box"></div>
+    </div>
+
+    <script>
+        document.getElementById('box1').ondragstart = function (e) {
+            e.dataTransfer.setData('text', 'item1');
+        };
+        document.getElementById('box2').ondragstart = function (e) {
+            e.dataTransfer.setData('text', 'item2');
+        };
+        document.getElementById('box3').ondragstart = function (e) {
+            e.dataTransfer.setData('text', 'item3');
+        };
+        document.getElementById('box4').ondragstart = function (e) {
+            e.dataTransfer.setData('text', 'item4');
+        };
+
+        document.getElementById('box1').ondragover = function (e) {
+            e.preventDefault();
+        };
+        document.getElementById('box2').ondragover = function (e) {
+            e.preventDefault();
+        };
+        document.getElementById('box3').ondragover = function (e) {
+            e.preventDefault();
+        };
+        document.getElementById('box4').ondragover = function (e) {
+            e.preventDefault();
+        };
+        document.getElementById('box1').ondrop = function (e) {
+            e.preventDefault();
+            let data = e.dataTransfer.getData("text");
+            const draggedElement = document.getElementById(data);
+            document.getElementById('box1').appendChild(draggedElement);
+        };
+        document.getElementById('box2').ondrop = function (e) {
+            e.preventDefault();
+            let data = e.dataTransfer.getData("text");
+            const draggedElement = document.getElementById(data);
+            document.getElementById('box2').appendChild(draggedElement);
+        };
+        document.getElementById('box3').ondrop = function (e) {
+            e.preventDefault();
+            let data = e.dataTransfer.getData("text");
+            const draggedElement = document.getElementById(data);
+            document.getElementById('box3').appendChild(draggedElement);
+        };
+        document.getElementById('box4').ondrop = function (e) {
+            e.preventDefault();
+            let data = e.dataTransfer.getData("text");
+            const draggedElement = document.getElementById(data);
+            document.getElementById('box4').appendChild(draggedElement);
+        };
+    </script>
+</body>
+
+</html>

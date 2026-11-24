@@ -1,0 +1,61 @@
+<html>
+<head>
+<style>
+ body {font-family: Arial, sans-serif; margin:0; background:#fffaf3; color:#49372d; text-align:center;}
+ header {background:#704b35; color:white; padding:22px;}
+ main {max-width:650px; margin:25px auto; padding:0 16px;}
+ .card {background:white; border-radius:14px; padding:22px; margin:18px 0; box-shadow:0 3px 12px #0001;}
+ .menu {display:flex; justify-content:space-between; padding:12px; border-bottom:1px solid #eee;}
+ footer {padding:20px; background:#eee2d3;}
+ svg {max-width:100%;}
+</style>
+</head>
+<body>
+<header>
+  <svg width="55" height="55" viewBox="0 0 100 100" role="img" aria-label="카페 로고">
+    <circle cx="50" cy="50" r="45" fill="#f6dfaa" />
+    <text x="50" y="63" font-size="37" text-anchor="middle" fill="#704b35">C</text>
+  </svg>
+  <h1>카페 MAKEALONG</h1>
+  <p>향긋한 커피와 함께하는 하루</p>
+</header>
+<main>
+ <section class="card">
+  <h2>오늘도 따뜻한 커피 한 잔!</h2>
+  <svg width="260" height="190" viewBox="0 0 260 190" role="img" aria-label="커피잔 그림">
+    <!-- 김이 올라가는 애니메이션 -->
+    <path d="M95 55 Q80 40 95 20" stroke="#b0a098" stroke-width="4" fill="none">
+      <animate attributeName="opacity" values="0.2;1;0.2" dur="2s" repeatCount="indefinite"/>
+    </path>
+    <path d="M135 55 Q120 40 135 20" stroke="#b0a098" stroke-width="4" fill="none">
+      <animate attributeName="opacity" values="1;0.2;1" dur="2s" repeatCount="indefinite"/>
+    </path>
+    <rect x="60" y="65" width="130" height="90" rx="12" fill="#4169E1" />
+    <ellipse cx="125" cy="66" rx="65" ry="12" fill="#5c3525" />
+    <circle cx="192" cy="105" r="25" fill="none" stroke="#4169E1" stroke-width="13" />
+    <line x1="45" y1="165" x2="218" y2="165" stroke="#704b35" stroke-width="5" />
+    <polygon points="110,105 140,105 125,130" fill="#f6dfaa" />
+  </svg>
+  <p>정성껏 내린 커피를 즐겨보세요.</p>
+ </section>
+ <section class="card">
+  <h2>메뉴 안내</h2>
+  <div class="menu"><span>아메리카노</span><strong>3,000원</strong></div>
+  <div class="menu"><span>카페라떼</span><strong>4,000원</strong></div>
+  <div class="menu"><span>바닐라라떼</span><strong>4,500원</strong></div>
+  <div class="menu"><span>카푸치노</span><strong>5,000원</strong></div>
+ </section>
+ <section class="card">
+  <h2>영업시간</h2>
+  <svg width="90" height="90" viewBox="0 0 100 100" role="img" aria-label="시계 그림">
+    <circle cx="50" cy="50" r="43" fill="#fff9ec" stroke="#704b35" stroke-width="5" />
+    <line x1="50" y1="50" x2="27" y2="23" stroke="#704b35" stroke-width="5" stroke-linecap="round" />
+    <line x1="50" y1="50" x2="72" y2="40" stroke="#704b35" stroke-width="4" stroke-linecap="round" />
+    <circle cx="50" cy="50" r="4" fill="#704b35" />
+  </svg>
+  <p>매일 오전 9시 ~ 오후 9시</p>
+ </section>
+</main>
+<footer> 카페 MAKEALONG | 서울시 행복로 10 (실습용 가상 주소)</footer>
+</body>
+</html>

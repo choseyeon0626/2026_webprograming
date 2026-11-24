@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        #item {
+            width: 200px;
+            height: 100px;
+            background-color: lightblue;
+            border: 1px solid #ccc;
+            text-align: center;
+            line-height: 100px;
+            cursor: move;
+        }
+    </style>
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="item" draggable="true">사과</div>
+    <p id="result"></p>
+
+    <script>
+        document.getElementById('item').ondragstart = function (e) {
+            e.dataTransfer.setData('text', "사과");
+            document.getElementById('result').innerText = "드래그 시작 되었습니다.";
+        };
+    </script>
+</body>
+
+</html>

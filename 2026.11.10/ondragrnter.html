@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+    </style>
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="item1" draggable="true">사과</div>
+    <div id="item2" draggable="true">청포도</div>
+    <div id="box" style="width: 200px; height: 200px; border: 1px solid #ccc; margin-top: 20px;">이곳으로 드래그</div>
+
+    <script>
+        let color = 0;
+        document.getElementById('item1').ondragstart = function (e) {
+            e.dataTransfer.setData('img', "radio.png");
+            color = 1
+        };
+        document.getElementById('item2').ondragstart = function (e) {
+            e.dataTransfer.setData('img', "tv.png");
+            color = 2;
+        };
+
+        document.getElementById('box').ondragover = function (e) {
+            e.preventDefault();
+        };
+        document.getElementById('box').ondrop = function (e) {
+            e.preventDefault();
+            let data = e.dataTransfer.getData("img");
+            document.getElementById('box').innerText = data;
+        };
+        document.getElementById('box').ondragleave = function (e) {
+            document.getElementById('box').style.backgroundColor = "white";
+        };
+
+    </script>
+</body>
+
+</html>
