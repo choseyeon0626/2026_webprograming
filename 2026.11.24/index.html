@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #ashi {
+            width: 100px;
+            height: 50px;
+            font-size: 20px;
+        }
+
+        #title {
+            font-size: 30px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <button id="ashi">아사이</button>
+    <h1 id="title"></h1>
+    <script>
+        let count = 0;
+        document.getElementById("ashi").addEventListener("click", function () {
+            count++;
+            document.getElementById("title").textContent = "";
+            for (let i = 0; i < count; i++) {
+                document.getElementById("title").textContent += " 아사이";
+                document.getElementById("title").style.fontSize = (8 * i) + "px";
+            }
+        });
+    </script>
+</body>
+
+</html>
